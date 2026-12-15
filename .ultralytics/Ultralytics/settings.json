@@ -1,0 +1,19 @@
+{
+  "settings_version": "0.0.8",
+  "datasets_dir": "D:\\datasets",
+  "weights_dir": "D:\\SmartPark Vision\\weights",
+  "runs_dir": "D:\\SmartPark Vision\\runs",
+  "uuid": "0a5014cb78c40cf933ec182d377b1c40dab226bd8d6a04cb48d36aee33d43e0d",
+  "sync": true,
+  "api_key": "",
+  "openai_api_key": "",
+  "clearml": true,
+  "comet": true,
+  "dvc": true,
+  "mlflow": true,
+  "raytune": true,
+  "tensorboard": false,
+  "wandb": false,
+  "vscode_msg": true,
+  "openvino_msg": true
+}

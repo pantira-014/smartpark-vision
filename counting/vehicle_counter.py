@@ -3,6 +3,7 @@ class VehicleCounter:
         self.line_y = line_y
         self.previous_positions = {}
         self.counted_ids = set()
+        self.seen_vehicles = {}
 
         self.total_in = 0
         self.total_out = 0
@@ -11,6 +12,11 @@ class VehicleCounter:
         for vehicle in vehicles:
             track_id = vehicle["id"]
             center_y = vehicle["center"][1]
+            self.seen_vehicles[track_id] = {
+                "origin_type": vehicle.get("origin_type", "entering"),
+                "status": vehicle.get("status", "moving"),
+                "helmet_status": vehicle.get("helmet_status", "no_rider"),
+            }
 
             if track_id not in self.previous_positions:
                 self.previous_positions[track_id] = center_y
@@ -30,9 +36,19 @@ class VehicleCounter:
 
             self.previous_positions[track_id] = center_y
 
+        with_helmet = sum(
+            1 for v in self.seen_vehicles.values() if v["helmet_status"] == "helmet"
+        )
+        without_helmet = sum(
+            1 for v in self.seen_vehicles.values() if v["helmet_status"] == "no_helmet"
+        )
+
         return {
             "total_in": self.total_in,
             "total_out": self.total_out,
-            "current_count": self.total_in - self.total_out
+            "current_count": self.total_in - self.total_out,
+            "total_tracked": len(self.seen_vehicles),
+            "with_helmet": with_helmet,
+            "without_helmet": without_helmet,
         }
     

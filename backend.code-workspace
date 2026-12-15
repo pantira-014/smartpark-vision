@@ -1,0 +1,28 @@
+{
+	"folders": [
+		{
+			"path": "backend"
+		},
+		{
+			"path": "counting"
+		},
+		{
+			"path": "dashboard"
+		},
+		{
+			"path": "database"
+		},
+		{
+			"path": "detection"
+		},
+		{
+			"path": "models"
+		},
+		{
+			"path": "venv"
+		},
+		{
+			"path": "videos"
+		}
+	]
+}
