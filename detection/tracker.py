@@ -17,6 +17,7 @@ class VehicleTracker:
         )
 
         tracked_vehicles = []
+        #fff
 
         for result in results:
             if result.boxes is None or result.boxes.id is None:
